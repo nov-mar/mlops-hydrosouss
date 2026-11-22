@@ -1,0 +1,2 @@
+{"record_id": 0, "iter_per_learner": 1, "logged_metric": {"pred_time": 1.0395351844497874e-05}, "trial_time": 0.031294822692871094, "wall_clock_time": 0.0672156810760498, "validation_loss": 1.0, "config": {"n_estimators": 4, "num_leaves": 4, "min_child_samples": 20, "learning_rate": 0.09999999999999995, "log_max_bin": 8, "colsample_bytree": 1.0, "reg_alpha": 0.0009765625, "reg_lambda": 1.0}, "learner": "lgbm", "sample_size": 1414}
+{"curr_best_record_id": 0}
