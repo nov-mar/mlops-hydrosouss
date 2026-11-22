@@ -1,0 +1,7 @@
+.venv
+data
+data_test
+__pycache__
+.git
+mlartifacts
+mlflow.db

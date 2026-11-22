@@ -1,0 +1,19 @@
+# Environnement virtuel et caches Python
+.venv/
+__pycache__/
+*.pyc
+
+# Stockage local de MLflow
+mlflow.db
+mlartifacts/
+mlruns/
+
+# Prefect, archives d'images, donnees de test
+.prefect/
+*.tar
+data_test/
+
+# Preferences locales de l'editeur
+.vscode/
+
+# ATTENTION : pas de data/, models/ ni reports/ ici : DVC s'en charge (comme au TP3)

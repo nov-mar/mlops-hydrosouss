@@ -1,0 +1,15 @@
+donnees:
+  racine: data/raw          # contient les sous-dossiers debit/ et pluie/ (fichiers XLSX de data.gov.ma)
+preparation:
+  lags_pluie: 7             # pluie du jour J et des 6 jours precedents
+  lags_debit: 3             # debit du jour J et des 2 jours precedents
+  test_size: 0.25           # derniere part de la chronologie reservee a l'evaluation
+entrainement:
+  n_estimators: 300         # nombre d'arbres
+  max_depth: 12             # profondeur maximale
+  random_state: 42          # graine du modele
+validation:
+  seuil_r2: 0.30            # sous ce seuil, le modele est refuse (a ajuster apres la 1re execution)
+automl:
+  budget_s: 60              # budget de recherche FLAML, en secondes
+  seed: 42
