@@ -1,0 +1,45 @@
+stages:
+  charger:
+    cmd: python src/charger.py
+    deps:
+      - data/raw
+      - src/charger.py
+    outs:
+      - data/hydro.csv
+
+  preparer:
+    cmd: python src/preparer.py
+    deps:
+      - data/hydro.csv
+      - src/preparer.py
+    params:
+      - preparation.lags_pluie
+      - preparation.lags_debit
+      - preparation.test_size
+    outs:
+      - data/prepare/train.csv
+      - data/prepare/test.csv
+
+  entrainer:
+    cmd: python src/entrainer.py
+    deps:
+      - data/prepare/train.csv
+      - src/entrainer.py
+    params:
+      - entrainement.n_estimators
+      - entrainement.max_depth
+      - entrainement.random_state
+    outs:
+      - models/model.pkl
+
+  evaluer:
+    cmd: python src/evaluer.py
+    deps:
+      - data/prepare/test.csv
+      - models/model.pkl
+      - src/evaluer.py
+    outs:
+      - reports/obs_vs_pred.png
+    metrics:
+      - reports/metrics.json:
+          cache: false

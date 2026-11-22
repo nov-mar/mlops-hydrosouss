@@ -1,0 +1,89 @@
+schema: '2.0'
+stages:
+  charger:
+    cmd: python src/charger.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: fe1935e9190a9957cddb05ec62b27954.dir
+      size: 322026
+      nfiles: 45
+    - path: src/charger.py
+      hash: md5
+      md5: 893b16376482d2ed57dc99efd354611b
+      size: 5804
+    outs:
+    - path: data/hydro.csv
+      hash: md5
+      md5: 40d92af6ad2acb756d43d0cfa9ff131d
+      size: 64168
+  preparer:
+    cmd: python src/preparer.py
+    deps:
+    - path: data/hydro.csv
+      hash: md5
+      md5: 40d92af6ad2acb756d43d0cfa9ff131d
+      size: 64168
+    - path: src/preparer.py
+      hash: md5
+      md5: c8afd18e3921caa4440fbf44bd26cd56
+      size: 1610
+    params:
+      params.yaml:
+        preparation.lags_debit: 3
+        preparation.lags_pluie: 7
+        preparation.test_size: 0.25
+    outs:
+    - path: data/prepare/test.csv
+      hash: md5
+      md5: 345695f4f9284fb6be29b9cb9d139676
+      size: 30795
+    - path: data/prepare/train.csv
+      hash: md5
+      md5: cbebed93ccc071f82e5dfde1dcfe492a
+      size: 92134
+  entrainer:
+    cmd: python src/entrainer.py
+    deps:
+    - path: data/prepare/train.csv
+      hash: md5
+      md5: cbebed93ccc071f82e5dfde1dcfe492a
+      size: 92134
+    - path: src/entrainer.py
+      hash: md5
+      md5: 6dbb3ccd9c34cc8f3dc001a815a3a62d
+      size: 822
+    params:
+      params.yaml:
+        entrainement.max_depth: 12
+        entrainement.n_estimators: 300
+        entrainement.random_state: 42
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 9547ad0f61c7bbc9074c3b1217444f28
+      size: 904417
+  evaluer:
+    cmd: python src/evaluer.py
+    deps:
+    - path: data/prepare/test.csv
+      hash: md5
+      md5: 345695f4f9284fb6be29b9cb9d139676
+      size: 30795
+    - path: models/model.pkl
+      hash: md5
+      md5: 9547ad0f61c7bbc9074c3b1217444f28
+      size: 904417
+    - path: src/evaluer.py
+      hash: md5
+      md5: a2ce896314e8a23aea34790c46a28b53
+      size: 1524
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 8bc06acb7b0efa6d7fb0627e7c1fee95
+      size: 116
+    - path: reports/obs_vs_pred.png
+      hash: md5
+      md5: 0c29dc5629bdb840a9a5b6a0c7d57deb
+      size: 28085
