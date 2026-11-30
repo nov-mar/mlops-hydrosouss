@@ -17,7 +17,7 @@ extrapolation a une autre station ; prevision a plus d'un jour.
 ## Donnees
 Source : Portail Open Data Maroc (data.gov.ma), Agence du Bassin Hydraulique de Souss Massa, licence ODbL.
 Jeux : debit moyen journalier (Talaint) et pluie journaliere (Talaint).
-Empreinte (tag donnees_md5) : fe1935e9190a9957cddb05ec62b27954.dir ; jours utilises : 3348
+Empreinte (tag donnees_md5) : fe1935e9190a9957cddb05ec62b27954.dir ; jours utilises : 3348, dont 2 097 exploitables
 Origine : mesures reelles publiees par l'agence de bassin.
 
 ## Performances (jeu de test chronologique = dernieres annees)
@@ -30,12 +30,13 @@ Locale : SHAP (jour de crue et jour sec) et LIME (stabilite testee sur 5 graines
 Variables les plus influentes (SHAP global) : debit_j0, pluie_j6, pluie_j0
 
 ## Comparaison avec un modele interpretable
-A completer apres comparaison avec une regression lineaire ou un arbre court (cf. TP07, activite 5).
+L'approche la plus simple, la persistance (demain = aujourd'hui), obtient R² 0,61 et fait mieux que la forêt (0,34).
 
 ## Limites et risques connus
 Une seule station ; debits tres asymetriques (beaucoup de jours secs, rares crues) ;
 trous dans les series ; les pluies d'une seule station ne decrivent pas tout le bassin ;
 lachers de barrage et prelevements absents des donnees. SHAP n'est pas une causalite ; LIME peut etre instable.
+Le modèle ne bat pas la persistance (R² 0,34 contre 0,61) et sous-estime les crues : c'est un modèle de démonstration.
 
 ## Recommandations d'utilisation et de surveillance
 Comparer regulierement a la persistance ; reentrainer quand de nouvelles annees sont publiees ;
@@ -43,4 +44,4 @@ toute baisse du R2 sous le seuil de params.yaml bloque l'enregistrement (workflo
 
 ## Tracabilite
 Run des explications (experience hydrosouss-explicabilite) : cde4b6f95f324239a0275ac2b07f3634
-Auteurs : Omar El Amrani, Soufiane Belgourch, Najlae Bouziane   Date : ...   Prochaine revue : ...
+Auteurs : Omar El Amrani, Soufiane Belgourch, Najlae Bouziane   Date : 1/12/2026   Prochaine revue : à la publication de nouvelles années de données.
