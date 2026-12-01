@@ -12,3 +12,4 @@ prefect
 flaml[automl]
 shap
 lime
+streamlit
